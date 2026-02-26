@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", "Marker Felt", cursive; font-size: 34px; fill: #2f3b4a; }
+      .h2 { font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", "Marker Felt", cursive; font-size: 26px; fill: #2f3b4a; }
+      .label { font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", "Marker Felt", cursive; font-size: 18px; fill: #2f3b4a; }
+      .small { font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", "Marker Felt", cursive; font-size: 16px; fill: #3d4b5c; }
+      .tiny { font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", "Marker Felt", cursive; font-size: 14px; fill: #4a596b; }
+
+      .line { stroke: #cfd8e3; stroke-width: 3; stroke-linecap: round; }
+      .divider { stroke: #e5edf5; stroke-width: 3; stroke-linecap: round; }
+      .arrow { stroke: #cfd8e3; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+      .taskA { fill: #d9ecff; stroke: #9cc7f7; stroke-width: 3; }
+      .taskB { fill: #ffe7d6; stroke: #f6b58d; stroke-width: 3; }
+      .awaitA { fill: #d9ecff; stroke: #9cc7f7; stroke-width: 3; }
+
+      .note { fill: #f7fafc; stroke: #dbe6f3; stroke-width: 2; }
+
+      .hand { filter: url(#roughen); }
+    </style>
+
+    <!-- subtle roughen to mimic hand-drawn lines -->
+    <filter id="roughen" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10" fill="#cfd8e3"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="720"/>
+
+  <!-- Title -->
+  <text class="title" x="640" y="70" text-anchor="middle">Python Concurrency: Sync vs Async (asyncio)</text>
+
+  <!-- Column divider -->
+  <line class="divider hand" x1="640" y1="110" x2="640" y2="670"/>
+
+  <!-- Left column: Sync -->
+  <text class="h2" x="160" y="130">Sync (Synchronous)</text>
+
+  <!-- time label -->
+  <text class="small" x="90" y="205">Time →</text>
+  <line class="line hand" x1="160" y1="200" x2="580" y2="200"/>
+  <path class="arrow hand" d="M580 200 L602 200" marker-end="url(#arrowHead)"/>
+
+  <!-- Tasks in sync -->
+  <rect class="taskA hand" x="190" y="160" rx="16" ry="16" width="170" height="70"/>
+  <text class="label" x="275" y="202" text-anchor="middle">Task A (2s)</text>
+
+  <path class="arrow hand" d="M365 195 C385 185, 395 185, 415 195" marker-end="url(#arrowHead)"/>
+
+  <rect class="taskB hand" x="430" y="160" rx="16" ry="16" width="170" height="70"/>
+  <text class="label" x="515" y="202" text-anchor="middle">Task B (3s)</text>
+
+  <!-- idle dots and note -->
+  <text class="tiny" x="205" y="255">...</text>
+  <text class="tiny" x="450" y="255">...</text>
+
+  <rect class="note hand" x="170" y="270" rx="14" ry="14" width="430" height="60"/>
+  <text class="small" x="385" y="307" text-anchor="middle">CPU idle while waiting</text>
+
+  <!-- simple sleepy CPU icon -->
+  <rect class="hand" x="195" y="286" width="40" height="32" rx="6" ry="6" fill="#ffffff" stroke="#cfd8e3" stroke-width="2"/>
+  <line class="hand" x1="188" y1="294" x2="195" y2="294" stroke="#cfd8e3" stroke-width="2"/>
+  <line class="hand" x1="188" y1="302" x2="195" y2="302" stroke="#cfd8e3" stroke-width="2"/>
+  <line class="hand" x1="235" y1="294" x2="242" y2="294" stroke="#cfd8e3" stroke-width="2"/>
+  <line class="hand" x1="235" y1="302" x2="242" y2="302" stroke="#cfd8e3" stroke-width="2"/>
+  <path class="hand" d="M208 301 q6 -6 12 0" fill="none" stroke="#9aa8b7" stroke-width="2"/>
+  <path class="hand" d="M225 301 q6 -6 12 0" fill="none" stroke="#9aa8b7" stroke-width="2"/>
+  <text class="tiny" x="242" y="292">Zz</text>
+
+  <!-- Right column: Async -->
+  <text class="h2" x="720" y="130">Async (asyncio)</text>
+
+  <text class="small" x="690" y="205">Time →</text>
+  <line class="line hand" x1="760" y1="200" x2="1180" y2="200"/>
+  <path class="arrow hand" d="M1180 200 L1202 200" marker-end="url(#arrowHead)"/>
+
+  <!-- Interleaved slices -->
+  <rect class="taskA hand" x="790" y="160" rx="16" ry="16" width="140" height="70"/>
+  <text class="label" x="860" y="202" text-anchor="middle">Task A</text>
+
+  <rect class="taskB hand" x="940" y="160" rx="16" ry="16" width="140" height="70"/>
+  <text class="label" x="1010" y="202" text-anchor="middle">Task B</text>
+
+  <rect class="awaitA hand" x="1090" y="160" rx="16" ry="16" width="80" height="70"/>
+  <text class="tiny" x="1130" y="192" text-anchor="middle">Task A</text>
+  <text class="tiny" x="1130" y="212" text-anchor="middle">(await)</text>
+
+  <rect class="taskB hand" x="1180" y="160" rx="16" ry="16" width="70" height="70"/>
+  <text class="tiny" x="1215" y="202" text-anchor="middle">Task B</text>
+
+  <!-- Event loop icon -->
+  <circle class="hand" cx="960" cy="310" r="30" fill="#e8fff2" stroke="#97e0b6" stroke-width="3"/>
+  <path class="hand" d="M960 280 a30 30 0 1 1 -0.1 0" fill="none" stroke="#97e0b6" stroke-width="4"/>
+  <path class="hand" d="M985 288 L1000 280 L996 298" fill="#97e0b6"/>
+  <text class="small" x="1005" y="316">Event Loop</text>
+
+  <!-- scheduler arrows -->
+  <path class="arrow hand" d="M960 280 C900 250, 860 250, 840 230" marker-end="url(#arrowHead)"/>
+  <path class="arrow hand" d="M970 280 C1010 250, 1040 250, 1010 230" marker-end="url(#arrowHead)"/>
+  <path class="arrow hand" d="M950 280 C1100 260, 1120 250, 1130 230" marker-end="url(#arrowHead)"/>
+
+  <!-- subtle footnotes -->
+  <text class="tiny" x="165" y="660">Sync: tasks block each other.</text>
+  <text class="tiny" x="720" y="660">Async: tasks interleave via await &amp; event loop.</text>
+</svg>
